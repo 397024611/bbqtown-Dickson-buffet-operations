@@ -88,7 +88,11 @@ export function minutes(value: string) {
   return hour * 60 + minute;
 }
 
+// One-off closures for online bookings only. Staff can still manage bookings.
+const publicBookingBlackoutDates = new Set(["2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"]);
+
 export function slotsForDate(settings: BookingSettings, date: string) {
+  if (publicBookingBlackoutDates.has(date)) return [];
   const day = new Date(`${date}T12:00:00+10:00`).getDay();
   const hours = settings.hours[day];
   if (!settings.enabled || !hours?.enabled) return [];
